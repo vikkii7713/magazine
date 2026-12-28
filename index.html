@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Vikki — From Akshaya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --paper: #FBF7F0;
+      --paper-warm: #F4ECE0;
+      --rule: #D9C9B2;
+      --terracotta: #B85A3F;
+      --terracotta-dark: #94442D;
+      --gold: #B68F3C;
+      --ink: #241D18;
+      --ink-soft: #6B5C50;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, #EAE0D2 0%, transparent 45%),
+        radial-gradient(circle at 80% 90%, #DECDB8 0%, transparent 45%),
+        linear-gradient(160deg, #E7DCCB 0%, #D4C3AE 100%);
+      color: var(--ink);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-editorial { font-family: 'Fraunces', Georgia, serif; }
+    .font-handwritten { font-family: 'Caveat', cursive; }
+
+    .magazine-paper {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, rgba(44, 36, 30, 0.02) 1px, transparent 1px),
+        radial-gradient(rgba(184, 90, 63, 0.045) 0.8px, transparent 0.8px);
+      background-size: 40px 40px, 24px 24px;
+    }
+
+    .masthead-rule {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-top: 3px;
+      padding-bottom: 3px;
+    }
+
+    .drop-cap::first-letter {
+      font-family: 'Fraunces', Georgia, serif;
+      float: left;
+      font-size: 3.1rem;
+      line-height: 0.82;
+      padding-right: 10px;
+      padding-top: 4px;
+      color: var(--terracotta);
+      font-weight: 600;
+    }
+
+    .corner-frame {
+      position: relative;
+    }
+    .corner-frame::before,
+    .corner-frame::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+    .corner-frame::before {
+      top: 10px;
+      left: 10px;
+      border-top: 1.5px solid var(--gold);
+      border-left: 1.5px solid var(--gold);
+    }
+    .corner-frame::after {
+      bottom: 10px;
+      right: 10px;
+      border-bottom: 1.5px solid var(--gold);
+      border-right: 1.5px solid var(--gold);
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) translateX(0) scale(0.6); opacity: 0; }
+      20% { opacity: 0.55; }
+      80% { opacity: 0.35; }
+      100% { transform: translateY(-15vh) translateX(18px) scale(1.05); opacity: 0; }
+    }
+    .particle {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: floatParticle var(--dur, 10s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .polaroid {
+      background: #FFFDF9;
+      padding: 6px 6px 10px 6px;
+      border: 1px solid #E5D9C7;
+      border-radius: 4px;
+      box-shadow: 0 6px 14px rgba(36, 29, 24, 0.08);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .polaroid:hover, .polaroid:active {
+      transform: translateY(-4px) rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 16px 28px rgba(36, 29, 24, 0.16);
+      border-color: var(--terracotta);
+      z-index: 10;
+    }
+
+    .polaroid-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #EFE6D8;
+    }
+    .polaroid-photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(36, 29, 24, 0.08) 0.7px, transparent 0.7px);
+      background-size: 4px 4px;
+      mix-blend-mode: multiply;
+      opacity: 0.35;
+    }
+
+    .pull-quote-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .pull-quote-card::before {
+      content: "“";
+      font-family: 'Fraunces', Georgia, serif;
+      position: absolute;
+      top: -18px;
+      right: 14px;
+      font-size: 6.5rem;
+      line-height: 1;
+      color: rgba(184, 90, 63, 0.09);
+      pointer-events: none;
+    }
+
+    @keyframes pageTurn {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .page-enter { animation: pageTurn 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="flex items-center justify-center sm:p-4 md:p-6">
+
+  <div id="phone-frame" class="relative w-full sm:max-w-[440px] min-h-[100dvh] sm:min-h-[800px] sm:h-[93dvh] magazine-paper sm:rounded-[28px] sm:shadow-[0_32px_90px_rgba(36,29,24,0.28)] sm:border sm:border-[#D4C3AD] overflow-hidden flex flex-col">
+
+    <div id="particles-layer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden" aria-hidden="true"></div>
+
+    <!-- MAGAZINE MASTHEAD HEADER -->
+    <header class="sticky top-0 z-20 backdrop-blur-md bg-[#FBF7F0]/95 border-b border-[#D9C9B2] px-5 pt-3.5 pb-2.5">
+      <div class="flex items-center justify-between text-[9px] uppercase tracking-[0.22em] text-[#6B5C50] font-semibold mb-1.5">
+        <span>Special Edition</span>
+        <span id="page-step-badge" class="text-[#B85A3F]">Page 01 / 04</span>
+        <span>Vol. I</span>
+      </div>
+      <div class="masthead-rule flex items-center justify-between gap-2">
+        <h1 id="header-title" class="font-serif-editorial text-[17px] font-bold tracking-tight text-[#241D18] truncate">
+          For Vikki — From Akshaya
+        </h1>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="copy-link-top-btn" type="button" class="px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold border border-[#B68F3C]/60 text-[#7A5918] hover:bg-[#B68F3C]/10 transition">
+            Share
+          </button>
+          <button id="open-creator-btn" type="button" class="px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold bg-[#241D18] text-[#FBF7F0] hover:bg-[#3F342B] transition">
+            Edit
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE-BY-PAGE VIEWPORT -->
+    <main id="keepsake-viewport" class="flex-1 overflow-y-auto no-scrollbar px-5 py-5 flex flex-col">
+
+      <!-- PAGE 1: COVER PHOTO PAGE -->
+      <section id="page-1" class="page-enter flex-1 flex flex-col justify-between gap-4">
+        <div class="corner-frame flex-1 flex flex-col justify-between bg-[#FFFDF9] border border-[#D9C9B2] shadow-[0_14px_34px_rgba(36,29,24,0.09)] p-4 sm:p-5">
+          <div class="flex items-center justify-between pb-2.5 border-b border-[#E5D8C6]">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#B85A3F]">
+              Cover · Issue No. 01
+            </span>
+            <label class="text-[9.5px] uppercase tracking-wider font-semibold text-[#6B5C50] border border-[#D9C9B2] px-2 py-0.5 cursor-pointer hover:bg-[#F4ECE0] transition">
+              Change Cover
+              <input id="cover-file-input" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <div class="my-3 flex-1 flex items-center justify-center bg-[#FFFFFF] border border-[#E5D9C7] p-2 shadow-inner">
+            <img
+              id="cover-photo-img"
+              src="./images/Your%20paragraph%20text.jpg"
+              alt="I pinky promise to annoy you forever"
+              class="w-full h-full max-h-[500px] object-contain"
+            />
+          </div>
+
+          <div class="pt-2.5 border-t border-[#E5D8C6] flex items-center justify-between text-[10px] uppercase tracking-[0.18em] text-[#6B5C50]">
+            <span>A Friendship Keepsake</span>
+            <span class="font-serif-editorial italic normal-case text-xs text-[#B85A3F]">For Vikki</span>
+          </div>
+        </div>
+
+        <button id="go-page-2-btn" type="button" class="w-full py-3.5 bg-[#241D18] text-[#FBF7F0] text-xs uppercase tracking-[0.2em] font-semibold shadow-md hover:bg-[#3A2F27] active:scale-[0.99] transition">
+          Next: Open the Letter →
+        </button>
+      </section>
+
+      <!-- PAGE 2: OPENING LETTER -->
+      <section id="page-2" class="page-enter hidden flex-1 flex flex-col justify-between gap-4">
+        <article class="corner-frame flex-1 flex flex-col justify-between bg-[#FFFDF9] border border-[#D9C9B2] shadow-[0_14px_34px_rgba(36,29,24,0.08)] p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#E5D8C6]">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#B85A3F]">
+                Opening Feature · Letter
+              </span>
+              <span id="letter-date" class="text-[11px] font-serif-editorial italic text-[#6B5C50]">Dec 2026</span>
+            </div>
+
+            <div class="mt-4 mb-3">
+              <p class="text-[10px] uppercase tracking-[0.25em] text-[#B68F3C] font-semibold">A Keepsake Issue</p>
+              <h2 id="letter-greeting" class="font-serif-editorial text-3xl sm:text-[34px] font-bold leading-[1.08] text-[#241D18] mt-1">
+                Hey Vikki,
+              </h2>
+              <div class="w-12 h-[2px] bg-[#B85A3F] mt-3"></div>
+            </div>
+
+            <p id="letter-body" class="drop-cap mt-4 text-[15px] leading-[1.78] text-[#3B3028] whitespace-pre-line font-normal">
+              I wanted to make something a little more lasting than a disappearing chat message. Thank you for the laughter, the honest advice, and the way you always make ordinary days feel lighter. Before you flip through our 9 Polaroids—from Hyderabad to taking care of each other—I wanted you to read this first.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#E5D8C6] flex items-end justify-between gap-3">
+            <div>
+              <span class="block text-[9px] uppercase tracking-[0.2em] text-[#6B5C50]">Turn the page</span>
+              <span class="text-xs font-serif-editorial italic text-[#241D18]">Inside: 9 Polaroids</span>
+            </div>
+            <p id="letter-signoff" class="font-handwritten text-2xl text-[#B85A3F] leading-none text-right">
+              — Always, Akshaya
+            </p>
+          </div>
+        </article>
+
+        <div class="flex items-center gap-2.5">
+          <button id="back-page-1-btn" type="button" class="px-4 py-3.5 bg-[#FFFDF9] border border-[#D9C9B2] text-[11px] uppercase tracking-wider font-semibold text-[#241D18] hover:bg-[#EFE6D8] transition">
+            ← Cover
+          </button>
+          <button id="go-page-3-btn" type="button" class="flex-1 py-3.5 bg-[#241D18] text-[#FBF7F0] text-xs uppercase tracking-[0.2em] font-semibold shadow-md hover:bg-[#3A2F27] active:scale-[0.99] transition">
+            Next: Our Memories →
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 3: EDITORIAL CONTACT SHEET (9 POLAROIDS) -->
+      <section id="page-3" class="page-enter hidden flex-1 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-2 pb-2.5 border-b border-[#D9C9B2] mb-3">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-[#B85A3F] font-semibold">Feature Spread · 01–09</span>
+              <h3 class="font-serif-editorial text-2xl font-bold text-[#241D18] leading-tight">Our 9 Polaroids</h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label class="px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold bg-[#B85A3F]/10 text-[#94442D] border border-[#B85A3F]/30 hover:bg-[#B85A3F]/20 cursor-pointer transition">
+                Batch Upload
+                <input id="batch-upload-input" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+              <button id="toggle-art-mode-btn" type="button" class="px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold bg-[#FFFDF9] text-[#5C4E44] border border-[#D9C9B2] hover:bg-[#EFE6D8] transition">
+                Film Art
+              </button>
+            </div>
+          </div>
+
+          <p class="text-[12px] italic font-serif-editorial text-[#6B5C50] mb-3">
+            Tap any frame to read the full story or update its photograph.
+          </p>
+
+          <div id="polaroid-grid" class="grid grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-2 border-t border-[#D9C9B2]">
+          <button id="back-page-2-btn" type="button" class="px-4 py-3 bg-[#FFFDF9] border border-[#D9C9B2] text-[11px] uppercase tracking-wider font-semibold text-[#241D18] hover:bg-[#EFE6D8] transition">
+            ← Letter
+          </button>
+          <button id="go-page-4-btn" type="button" class="flex-1 py-3 bg-[#B85A3F] text-[#FFFDF9] text-[11px] uppercase tracking-[0.18em] font-semibold shadow-md hover:bg-[#94442D] transition">
+            Next: Feelings &amp; Reminders →
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 4: EDITORIAL PULL-QUOTES SPREAD -->
+      <section id="page-4" class="page-enter hidden flex-1 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-end justify-between pb-2.5 border-b-2 border-[#241D18] mb-4">
+            <div>
+              <span class="text-[10px] uppercase tracking-[0.22em] text-[#B85A3F] font-semibold">Closing Column</span>
+              <h3 class="font-serif-editorial text-2xl font-bold text-[#241D18] leading-tight">Feelings &amp; Reminders</h3>
+            </div>
+            <span id="feelings-count" class="text-[11px] font-serif-editorial italic text-[#6B5C50]">2 notes</span>
+          </div>
+
+          <div id="feelings-list" class="space-y-3.5"></div>
+
+          <div class="mt-6 bg-[#241D18] text-[#FBF7F0] p-5 border border-[#B68F3C]/40 shadow-lg">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-[#E5C17A] font-semibold">Send This Issue</span>
+              <span class="text-[10px] uppercase tracking-widest text-[#FBF7F0]/60">Mobile Ready</span>
+            </div>
+            <button id="copy-share-link-btn" type="button" class="w-full py-3 bg-gradient-to-r from-[#B85A3F] to-[#B68F3C] text-[#FFFDF9] font-semibold text-xs uppercase tracking-[0.18em] shadow-md hover:opacity-95 transition">
+              Copy Shareable Link
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-2 border-t border-[#D9C9B2]">
+          <button id="back-page-3-btn" type="button" class="flex-1 py-3 bg-[#FFFDF9] border border-[#D9C9B2] text-[11px] uppercase tracking-wider font-semibold text-[#241D18] hover:bg-[#EFE6D8] transition">
+            ← Memories
+          </button>
+          <button id="back-cover-end-btn" type="button" class="px-5 py-3 bg-[#241D18] text-[#FBF7F0] text-[11px] uppercase tracking-wider font-semibold hover:bg-[#3A2F27] transition">
+            Cover
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-[#241D18]/80 backdrop-blur-sm p-4 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div id="lightbox-card" class="w-full max-w-[390px] bg-[#FFFDF9] border border-[#D9C9B2] p-4 shadow-2xl page-enter">
+        <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#E5D8C6]">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="lightbox-num" class="px-2 py-0.5 text-[10px] font-semibold tracking-wider bg-[#241D18] text-[#FBF7F0] shrink-0">01 / 09</span>
+            <span id="lightbox-tag" class="text-[11px] uppercase tracking-[0.15em] font-semibold text-[#B85A3F] truncate">Hyderabad</span>
+          </div>
+          <button id="close-lightbox-btn" type="button" class="w-7 h-7 bg-[#F1E7D8] text-[#241D18] flex items-center justify-center text-xs font-bold hover:bg-[#E5D5C0] shrink-0" aria-label="Close lightbox">✕</button>
+        </div>
+
+        <div class="polaroid-photo-frame mb-3 border border-[#E5D9C7]">
+          <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover object-top" />
+        </div>
+
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <h4 id="lightbox-title" class="font-serif-editorial text-xl font-bold text-[#241D18] leading-tight"></h4>
+            <p id="lightbox-caption" class="font-handwritten text-2xl text-[#B85A3F] leading-none mt-0.5"></p>
+            <p id="lightbox-note" class="text-[13.5px] text-[#4E4137] leading-relaxed mt-1.5"></p>
+          </div>
+          <label class="shrink-0 px-2.5 py-1.5 bg-[#B85A3F]/10 text-[#94442D] border border-[#B85A3F]/30 text-[10px] uppercase tracking-wider font-semibold cursor-pointer hover:bg-[#B85A3F]/20">
+            Swap
+            <input id="lightbox-file-input" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between text-[10px] uppercase tracking-wider text-[#6B5C50]">
+          <span id="lightbox-status">Local Image · Ready</span>
+          <span>Esc to close</span>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-[#E5D8C6] flex items-center justify-between gap-2">
+          <button id="prev-lightbox-btn" type="button" class="flex-1 py-2.5 bg-[#FBF7F0] border border-[#D9C9B2] text-[11px] uppercase tracking-wider font-semibold text-[#241D18] hover:bg-[#EFE4D4] transition">← Prev</button>
+          <button id="next-lightbox-btn" type="button" class="flex-1 py-2.5 bg-[#B85A3F] text-[#FFFDF9] text-[11px] uppercase tracking-wider font-semibold hover:bg-[#94442D] transition">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATOR MODE DRAWER -->
+    <div id="creator-drawer" class="fixed inset-0 z-50 hidden justify-end bg-[#241D18]/65">
+      <div class="w-full sm:max-w-[430px] h-full bg-[#FBF7F0] border-l border-[#D9C9B2] flex flex-col shadow-2xl">
+        <div class="px-5 py-4 border-b border-[#D9C9B2] flex items-center justify-between bg-[#FFFDF9]">
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#B85A3F] font-semibold">Editor Desk</span>
+            <h3 class="font-serif-editorial text-lg font-bold text-[#241D18]">Edit Magazine</h3>
+          </div>
+          <button id="close-creator-btn" type="button" class="px-3 py-1.5 text-xs uppercase tracking-wider font-semibold bg-[#EFE4D4] text-[#241D18] hover:bg-[#E2D2BC]">Done</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-5 py-5 space-y-6">
+          <div class="space-y-3 bg-[#FFFDF9] p-4 border border-[#E2D4C0]">
+            <h4 class="text-xs uppercase tracking-widest font-semibold text-[#241D18]">Cover &amp; Opening Letter</h4>
+            <div>
+              <label class="block text-xs text-[#6B5C50] mb-1">Issue Title</label>
+              <input id="edit-title" type="text" class="w-full px-3 py-2 border border-[#D9C9B2] bg-[#FBF7F0] text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs text-[#6B5C50] mb-1">Greeting</label>
+                <input id="edit-greeting" type="text" class="w-full px-3 py-2 border border-[#D9C9B2] bg-[#FBF7F0] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs text-[#6B5C50] mb-1">Date Tag</label>
+                <input id="edit-date" type="text" class="w-full px-3 py-2 border border-[#D9C9B2] bg-[#FBF7F0] text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-[#6B5C50] mb-1">Letter Body</label>
+              <textarea id="edit-body" rows="4" class="w-full px-3 py-2 border border-[#D9C9B2] bg-[#FBF7F0] text-sm"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs text-[#6B5C50] mb-1">Sign-off</label>
+              <input id="edit-signoff" type="text" class="w-full px-3 py-2 border border-[#D9C9B2] bg-[#FBF7F0] text-sm" />
+            </div>
+          </div>
+
+          <div class="space-y-3 bg-[#FFFDF9] p-4 border border-[#E2D4C0]">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs uppercase tracking-widest font-semibold text-[#241D18]">3×3 Polaroid Spread</h4>
+              <label class="px-2.5 py-1 bg-[#B85A3F]/10 text-[#94442D] text-[10px] uppercase tracking-wider font-semibold cursor-pointer hover:bg-[#B85A3F]/20">
+                Batch Upload
+                <input id="drawer-batch-input" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+            <div id="edit-polaroids-list" class="space-y-3"></div>
+          </div>
+
+          <div class="space-y-3 bg-[#FFFDF9] p-4 border border-[#E2D4C0]">
+            <h4 class="text-xs uppercase tracking-widest font-semibold text-[#241D18]">Feelings &amp; Reminders</h4>
+            <div id="edit-quotes-list" class="space-y-2"></div>
+            <select id="new-quote-category" class="w-full px-3 py-2 border border-[#D9C9B2] bg-[#FBF7F0] text-sm">
+              <option value="Appreciation">Appreciation</option>
+              <option value="Late-Night Talks">Late-Night Talks</option>
+              <option value="Reminder">Reminder</option>
+            </select>
+            <textarea id="new-quote-text" rows="2" placeholder="Write a feeling or reminder for Vikki..." class="w-full px-3 py-2 border border-[#D9C9B2] bg-[#FBF7F0] text-sm"></textarea>
+            <button id="add-quote-btn" type="button" class="w-full py-2 bg-[#B85A3F]/12 text-[#94442D] text-xs uppercase tracking-wider font-semibold hover:bg-[#B85A3F]/20">+ Add Feeling / Reminder</button>
+          </div>
+        </div>
+
+        <div class="px-5 py-4 border-t border-[#D9C9B2] bg-[#FFFDF9] flex flex-wrap gap-2">
+          <button id="reset-defaults-btn" type="button" class="px-3.5 py-2.5 border border-[#D9C9B2] text-xs uppercase tracking-wider font-medium text-[#6B5C50] hover:bg-[#FBF7F0]">Reset</button>
+          <button id="download-html-btn" type="button" class="px-3.5 py-2.5 border border-[#B68F3C]/60 bg-[#B68F3C]/10 text-xs uppercase tracking-wider font-semibold text-[#7A5918] hover:bg-[#B68F3C]/20 transition">Export HTML</button>
+          <button id="save-share-btn" type="button" class="flex-1 min-w-[140px] py-2.5 bg-[#241D18] text-[#FBF7F0] text-xs uppercase tracking-wider font-semibold hover:bg-[#3A2F27] transition">Save &amp; Share</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 transition-all duration-300 px-4 py-2.5 bg-[#241D18] text-[#FBF7F0] text-xs uppercase tracking-wider font-medium shadow-xl border border-[#B68F3C]/50">
+      Link copied!
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'vikki_keepsake_state_v1';
+    const FILM_CACHE = Object.create(null);
+    let currentPage = 1;
+    let forceFilmArt = false;
+    let activeLightboxIndex = 0;
+
+    function buildSceneArtwork(sceneIndex) {
+      try {
+        if (FILM_CACHE[sceneIndex]) return FILM_CACHE[sceneIndex];
+        const canvas = document.createElement('canvas');
+        canvas.width = 640;
+        canvas.height = 720;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        ctx.fillStyle = '#FBF7F0';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const px = 34, py = 34, pw = 572, ph = 552;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(px, py, pw, ph, 10);
+        ctx.clip();
+
+        const themes = [
+          { top: '#F5DFC2', mid: '#D9A77A', ground: '#B59B78', sun: [490, 120, 140, 'rgba(255,214,140,0.65)'] },
+          { top: '#F7BE84', mid: '#D97B54', ground: '#8E5B48', sun: [320, 175, 190, 'rgba(255,176,92,0.72)'] },
+          { top: '#F6D5A6', mid: '#9EB38B', ground: '#5E6358', sun: [130, 120, 150, 'rgba(255,212,128,0.6)'] },
+          { top: '#F5E6D0', mid: '#D8B48E', ground: '#9A6542', sun: [155, 145, 120, 'rgba(255,226,178,0.55)'] },
+          { top: '#24304A', mid: '#48546E', ground: '#3C473E', sun: [470, 130, 140, 'rgba(255,193,120,0.28)'] },
+          { top: '#CFDCE6', mid: '#7E96A8', ground: '#9D9284', sun: [310, 110, 140, 'rgba(255,244,222,0.45)'] },
+          { top: '#3B3238', mid: '#7E5E54', ground: '#5C443B', sun: [320, 140, 170, 'rgba(255,204,122,0.38)'] },
+          { top: '#F3E7D8', mid: '#D5C0A7', ground: '#B79C82', sun: [470, 115, 130, 'rgba(255,232,190,0.5)'] },
+          { top: '#3D2E29', mid: '#7A5443', ground: '#593C2F', sun: [150, 165, 150, 'rgba(255,196,118,0.42)'] }
+        ];
+        const t = themes[sceneIndex] || themes[0];
+
+        const skyGrad = ctx.createLinearGradient(0, py, 0, py + ph * 0.78);
+        skyGrad.addColorStop(0, t.top);
+        skyGrad.addColorStop(0.55, t.mid);
+        skyGrad.addColorStop(1, t.ground);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(px, py, pw, ph);
+
+        const glow = ctx.createRadialGradient(t.sun[0], t.sun[1], 12, t.sun[0], t.sun[1], t.sun[2]);
+        glow.addColorStop(0, t.sun[3]);
+        glow.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(px, py, pw, ph);
+
+        const drawPerson = (cx, cy, opts) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.fillStyle = '#241A16';
+          ctx.beginPath();
+          ctx.ellipse(0, -44, opts.female ? 48 : 38, opts.female ? 56 : 44, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = opts.outfit;
+          ctx.beginPath();
+          ctx.moveTo(-58, 175);
+          ctx.quadraticCurveTo(-56, 22, 0, 16);
+          ctx.quadraticCurveTo(56, 22, 58, 175);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = opts.skin;
+          ctx.fillRect(-12, -2, 24, 30);
+          ctx.beginPath();
+          ctx.ellipse(0, -38, 33, 41, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#241A16';
+          ctx.beginPath();
+          ctx.arc(-12, -43, 3.8, 0, Math.PI * 2);
+          ctx.arc(12, -43, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#7A3E2D';
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.arc(0, -29, 11, 0.2, Math.PI - 0.2);
+          ctx.stroke();
+          ctx.restore();
+        };
+
+        drawPerson(222, 438, { female: true, skin: '#D89B74', outfit: sceneIndex === 1 ? '#C9A24D' : sceneIndex === 8 ? '#7D3535' : '#C86D51' });
+        drawPerson(418, 438, { female: false, skin: '#C6865E', outfit: sceneIndex === 1 ? '#EAE0CE' : sceneIndex === 8 ? '#3E5C4D' : '#3B5249' });
+        ctx.restore();
+
+        const labels = [
+          '01 · First Meeting · Hyderabad',
+          '02 · First Temple Visit · Sunset',
+          '03 · First Ride Together · Golden Hour',
+          '04 · Cooking for Bestie · Home Kitchen',
+          '05 · Badminton Day · Chilled Evening',
+          '06 · Receiving My Buddie · Platform 1',
+          '07 · Ice Cream Date · Sweet',
+          '08 · Shopping Together · Boutique Run',
+          '09 · Taking Care · Cozy Nights'
+        ];
+        ctx.fillStyle = '#241D18';
+        ctx.font = 'italic 26px Georgia, serif';
+        ctx.fillText(labels[sceneIndex] || labels[0], 56, 650);
+
+        const url = canvas.toDataURL('image/jpeg', 0.88);
+        FILM_CACHE[sceneIndex] = url;
+        return url;
+      } catch (_err) {
+        return '';
+      }
+    }
+
+    const DEFAULT_STATE = {
+      title: 'For Vikki — From Akshaya',
+      coverImg: './images/Your%20paragraph%20text.jpg',
+      greeting: 'Hey Vikki,',
+      date: 'Dec 2026',
+      body: 'I wanted to make something a little more lasting than a disappearing chat message. Thank you for the laughter, the honest advice, and the way you always make ordinary days feel lighter. Before you flip through our 9 Polaroids—from Hyderabad to taking care of each other—I wanted you to read this first.',
+      signoff: '— Always, Akshaya',
+      polaroids: [
+        { id: 1, title: 'First Meeting', caption: 'First Meeting', tag: 'Hyderabad', note: 'Meeting for the first time in Hyderabad—nervous smiles and instant comfort.', tilt: '-1.5deg', img: './images/1st%20meet.jpg', customPhoto: false },
+        { id: 2, title: 'First Temple Visit', caption: 'First Temple Visit', tag: 'Sunset', note: 'Our first temple visit together at sunset, wishing for peace and everything ahead.', tilt: '1.2deg', img: './images/temple%204.jpg', customPhoto: false },
+        { id: 3, title: 'First Ride Together', caption: 'First Ride Together', tag: 'Golden Hour', note: 'First ride together down the road with golden hour light.', tilt: '-1.0deg', img: './images/bike%20ride.jpg', customPhoto: false },
+        { id: 4, title: 'Cooking for Bestie', caption: 'Cooking for Bestie', tag: 'Home Kitchen', note: 'You cooking in a cozy kitchen for your best friend while I laughed at every measurement.', tilt: '1.4deg', img: './images/cooking.jpg', customPhoto: false },
+        { id: 5, title: 'Badminton Day', caption: 'Badminton Day', tag: 'Chilled Evening', note: 'Badminton day outdoors during a chilled evening—zero rules, maximum rallies.', tilt: '-0.8deg', img: './images/badminton.jpg', customPhoto: false },
+        { id: 6, title: 'Receiving My Buddie', caption: 'Receiving My Buddie', tag: 'Platform 1', note: 'Receiving you from the railway station after your vacation for the first time.', tilt: '1.5deg', img: './images/receiving.jpg', customPhoto: false },
+        { id: 7, title: 'Ice Cream Date', caption: 'Ice Cream Date', tag: 'Sweet', note: 'Sharing ice cream cones for a sweet moment before our stories could finish.', tilt: '-1.2deg', img: './images/icecream.jpg', customPhoto: false },
+        { id: 8, title: 'Shopping Together', caption: 'Shopping Together', tag: 'Boutique Run', note: 'Shopping together holding bags and debating every single shade.', tilt: '1.0deg', img: './images/shopping.jpg', customPhoto: false },
+        { id: 9, title: 'Taking Care of Each Other', caption: 'Taking Care of Each Other', tag: 'Cozy Nights', note: 'Taking care of each other at home with a warm mug and shared blanket.', tilt: '-1.3deg', img: './images/taking-care.jpg', customPhoto: false }
+      ],
+      quotes: [
+        { category: 'Appreciation', text: 'You have this rare calm that makes everyone around you breathe a little easier.', sub: '' },
+        { category: 'Late-Night Talks', text: 'Thank you for listening without rushing to fix everything all at once.', sub: '' }
+      ]
+    };
+
+    function cloneDefaultState() { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+
+    function encodeState(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeState(str) {
+      const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+      const bin = atob(b64 + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function mergeState(parsed) {
+      const base = cloneDefaultState();
+      const cleanedQuotes = Array.isArray(parsed.quotes)
+        ? parsed.quotes
+            .filter(q => q && q.category !== 'Inside Jokes' && q.category !== 'Gratitude')
+            .map(q => ({ ...q, sub: '' }))
+        : [];
+      return {
+        ...base,
+        ...parsed,
+        coverImg: parsed.coverImg || base.coverImg,
+        polaroids: base.polaroids.map((def, idx) => ({
+          ...def,
+          ...(parsed.polaroids && parsed.polaroids[idx] ? parsed.polaroids[idx] : {})
+        })),
+        quotes: cleanedQuotes.length ? cleanedQuotes : base.quotes
+      };
+    }
+
+    function loadState() {
+      try {
+        const match = (window.location.hash || '').match(/data=([^&]+)/);
+        if (match && match[1]) return mergeState(decodeState(match[1]));
+      } catch (_err) {}
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return mergeState(JSON.parse(saved));
+      } catch (_err) {}
+      return cloneDefaultState();
+    }
+
+    let state = loadState();
+
+    function persistState(updateHash = false) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_err) {}
+      if (updateHash) {
+        try {
+          const slim = {
+            ...state,
+            coverImg: state.coverImg && state.coverImg.startsWith('data:') ? './images/Your%20paragraph%20text.jpg' : state.coverImg,
+            polaroids: state.polaroids.map(p => ({ ...p, img: p.img && p.img.startsWith('data:') ? '' : p.img }))
+          };
+          const encoded = encodeState(slim);
+          if (encoded.length < 32000) window.history.replaceState(null, '', '#data=' + encoded);
+        } catch (_err) {}
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function setPage(pageNum) {
+      currentPage = Math.max(1, Math.min(4, pageNum));
+      [1, 2, 3, 4].forEach(n => {
+        const sec = document.getElementById(`page-${n}`);
+        if (!sec) return;
+        if (n === currentPage) {
+          sec.classList.remove('hidden');
+          sec.classList.remove('page-enter');
+          void sec.offsetWidth;
+          sec.classList.add('page-enter');
+        } else {
+          sec.classList.add('hidden');
+        }
+      });
+      document.getElementById('page-step-badge').textContent = `Page 0${currentPage} / 04`;
+      document.getElementById('keepsake-viewport').scrollTop = 0;
+    }
+
+    function getPolaroidSrc(item, index) {
+      if (forceFilmArt) return buildSceneArtwork(index);
+      return item.img || buildSceneArtwork(index);
+    }
+
+    function renderAll() {
+      document.title = state.title || 'For Vikki — From Akshaya';
+      document.getElementById('header-title').textContent = state.title;
+      document.getElementById('cover-photo-img').src = state.coverImg || './images/Your%20paragraph%20text.jpg';
+      document.getElementById('letter-greeting').textContent = state.greeting;
+      document.getElementById('letter-date').textContent = state.date;
+      document.getElementById('letter-body').textContent = state.body;
+      document.getElementById('letter-signoff').textContent = state.signoff;
+
+      const grid = document.getElementById('polaroid-grid');
+      grid.innerHTML = '';
+      state.polaroids.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'polaroid text-left flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B85A3F]';
+        card.style.transform = `rotate(${item.tilt || '0deg'})`;
+        card.dataset.index = String(idx);
+
+        const img = document.createElement('img');
+        img.src = getPolaroidSrc(item, idx);
+        img.alt = `${item.title} — ${item.tag}`;
+        img.className = 'w-full h-full object-cover object-top';
+        img.addEventListener('error', () => { img.src = buildSceneArtwork(idx); }, { once: true });
+
+        const frame = document.createElement('div');
+        frame.className = 'polaroid-photo-frame';
+        frame.appendChild(img);
+
+        const labelWrap = document.createElement('div');
+        labelWrap.className = 'pt-1.5 px-0.5 flex items-center justify-between gap-1';
+
+        const tagSpan = document.createElement('span');
+        tagSpan.className = 'text-[9.5px] font-medium uppercase tracking-wider text-[#6B5C50] truncate';
+        tagSpan.textContent = `${String(idx + 1).padStart(2, '0')} · ${item.tag}`;
+
+        labelWrap.appendChild(tagSpan);
+        card.appendChild(frame);
+        card.appendChild(labelWrap);
+        grid.appendChild(card);
+      });
+
+      renderFeelingsList();
+    }
+
+    function renderFeelingsList() {
+      const listEl = document.getElementById('feelings-list');
+      listEl.innerHTML = '';
+      document.getElementById('feelings-count').textContent = `${state.quotes.length} note${state.quotes.length === 1 ? '' : 's'}`;
+
+      state.quotes.forEach((q) => {
+        const card = document.createElement('div');
+        card.className = 'pull-quote-card bg-[#FFFDF9] border border-[#D9C9B2] border-l-[3px] border-l-[#B85A3F] p-5 shadow-sm';
+        card.innerHTML = `
+          <div class="mb-2">
+            <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#B85A3F]">${q.category}</span>
+          </div>
+          <p class="font-serif-editorial italic text-[17px] leading-relaxed text-[#241D18] relative z-10">${q.text}</p>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function openLightbox(index) {
+      activeLightboxIndex = ((index % state.polaroids.length) + state.polaroids.length) % state.polaroids.length;
+      const item = state.polaroids[activeLightboxIndex];
+      const img = document.getElementById('lightbox-img');
+      img.src = getPolaroidSrc(item, activeLightboxIndex);
+      img.alt = `${item.title} — ${item.tag}`;
+      img.onerror = () => {
+        img.src = buildSceneArtwork(activeLightboxIndex);
+        document.getElementById('lightbox-status').textContent = 'Film Art Fallback · Ready';
+      };
+      document.getElementById('lightbox-num').textContent = `${String(activeLightboxIndex + 1).padStart(2, '0')} / 09`;
+      document.getElementById('lightbox-tag').textContent = item.tag;
+      document.getElementById('lightbox-title').textContent = item.title;
+      document.getElementById('lightbox-caption').textContent = item.caption;
+      document.getElementById('lightbox-note').textContent = item.note;
+      document.getElementById('lightbox-status').textContent = forceFilmArt
+        ? 'Film Art Mode'
+        : (item.customPhoto ? 'Custom Upload' : `Linked: ${item.img.split('/').pop()}`);
+
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleBatchUpload(files) {
+      const list = Array.from(files || []).slice(0, 9);
+      if (!list.length) return;
+      for (let i = 0; i < list.length; i++) {
+        state.polaroids[i].img = await readFileAsDataURL(list[i]);
+        state.polaroids[i].customPhoto = true;
+      }
+      forceFilmArt = false;
+      persistState(false);
+      renderAll();
+      renderCreatorPolaroids();
+      showToast(`Updated ${list.length} Polaroid photo(s)`);
+    }
+
+    function renderCreatorPolaroids() {
+      const container = document.getElementById('edit-polaroids-list');
+      container.innerHTML = '';
+      state.polaroids.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'bg-[#FBF7F0] border border-[#E2D4C0] p-3 space-y-2';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-[#241D18]">#${String(idx + 1).padStart(2, '0')} · ${p.title}</span>
+            <label class="px-2 py-0.5 bg-[#B85A3F]/12 text-[#94442D] text-[10px] uppercase tracking-wider font-semibold cursor-pointer">
+              Photo
+              <input type="file" accept="image/*" class="hidden row-photo-input" data-idx="${idx}" />
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${p.tag}" placeholder="Side heading" data-idx="${idx}" data-field="tag" class="px-2.5 py-1.5 border border-[#D9C9B2] bg-[#FFFDF9] text-xs row-field" />
+            <input type="text" value="${p.caption}" placeholder="Caption" data-idx="${idx}" data-field="caption" class="px-2.5 py-1.5 border border-[#D9C9B2] bg-[#FFFDF9] text-xs row-field" />
+          </div>
+          <textarea rows="2" data-idx="${idx}" data-field="note" class="w-full px-2.5 py-1.5 border border-[#D9C9B2] bg-[#FFFDF9] text-xs row-field">${p.note}</textarea>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('.row-field').forEach(el => {
+        el.addEventListener('input', () => {
+          state.polaroids[Number(el.dataset.idx)][el.dataset.field] = el.value;
+          persistState(false);
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll('.row-photo-input').forEach(input => {
+        input.addEventListener('change', async () => {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const i = Number(input.dataset.idx);
+          state.polaroids[i].img = await readFileAsDataURL(file);
+          state.polaroids[i].customPhoto = true;
+          forceFilmArt = false;
+          persistState(false);
+          renderAll();
+          showToast(`Polaroid #${i + 1} updated`);
+        });
+      });
+    }
+
+    function renderCreatorQuotes() {
+      const container = document.getElementById('edit-quotes-list');
+      container.innerHTML = '';
+      state.quotes.forEach((q, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-start justify-between gap-2 bg-[#FBF7F0] border border-[#E2D4C0] p-2.5 text-xs';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <span class="font-semibold text-[#94442D] uppercase text-[10px] tracking-wider">${q.category}:</span>
+            <span class="text-[#241D18]"> ${q.text}</span>
+          </div>
+          <button type="button" data-qidx="${idx}" class="delete-quote-btn text-[#6B5C50] hover:text-[#94442D] font-bold shrink-0">✕</button>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('.delete-quote-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.quotes.splice(Number(btn.dataset.qidx), 1);
+          persistState(false);
+          renderFeelingsList();
+          renderCreatorQuotes();
+        });
+      });
+    }
+
+    function openCreator() {
+      document.getElementById('edit-title').value = state.title;
+      document.getElementById('edit-greeting').value = state.greeting;
+      document.getElementById('edit-date').value = state.date;
+      document.getElementById('edit-body').value = state.body;
+      document.getElementById('edit-signoff').value = state.signoff;
+      renderCreatorPolaroids();
+      renderCreatorQuotes();
+      const drawer = document.getElementById('creator-drawer');
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+    }
+
+    function closeCreator() {
+      const drawer = document.getElementById('creator-drawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+    }
+
+    function exportStandaloneHTML() {
+      const serialized = JSON.stringify(state).replace(/</g, '\\u003c');
+      const html = document.documentElement.outerHTML.replace(
+        'let state = loadState();',
+        `const EMBEDDED_STATE = ${serialized}; let state = mergeState(EMBEDDED_STATE);`
+      );
+      const blob = new Blob(['<!DOCTYPE html>\n' + html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'for-vikki-keepsake.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported for-vikki-keepsake.html');
+    }
+
+    async function copyShareableLink() {
+      persistState(true);
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Shareable link copied!');
+      } catch (_err) {
+        showToast('URL hash updated in address bar');
+      }
+    }
+
+    function spawnParticles() {
+      const layer = document.getElementById('particles-layer');
+      const colors = ['rgba(184,90,63,0.28)', 'rgba(182,143,60,0.34)', 'rgba(255,253,249,0.45)'];
+      for (let i = 0; i < 8; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'particle';
+        const size = 3 + (i % 3) * 2;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${(i * 12 + 6) % 94}%`;
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty('--dur', `${9 + (i % 4) * 2}s`);
+        dot.style.setProperty('--delay', `${-i * 1.6}s`);
+        layer.appendChild(dot);
+      }
+    }
+
+    // Cover image upload
+    document.getElementById('cover-file-input').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      state.coverImg = await readFileAsDataURL(file);
+      persistState(false);
+      renderAll();
+      showToast('Cover photo updated');
+    });
+
+    // 4-Page navigation
+    document.getElementById('go-page-2-btn').addEventListener('click', () => setPage(2));
+    document.getElementById('back-page-1-btn').addEventListener('click', () => setPage(1));
+    document.getElementById('go-page-3-btn').addEventListener('click', () => setPage(3));
+    document.getElementById('back-page-2-btn').addEventListener('click', () => setPage(2));
+    document.getElementById('go-page-4-btn').addEventListener('click', () => setPage(4));
+    document.getElementById('back-page-3-btn').addEventListener('click', () => setPage(3));
+    document.getElementById('back-cover-end-btn').addEventListener('click', () => setPage(1));
+
+    document.getElementById('polaroid-grid').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-index]');
+      if (card) openLightbox(Number(card.dataset.index));
+    });
+    document.getElementById('toggle-art-mode-btn').addEventListener('click', (e) => {
+      forceFilmArt = !forceFilmArt;
+      e.currentTarget.textContent = forceFilmArt ? 'Photos' : 'Film Art';
+      renderAll();
+    });
+    document.getElementById('batch-upload-input').addEventListener('change', (e) => handleBatchUpload(e.target.files));
+    document.getElementById('drawer-batch-input').addEventListener('change', (e) => handleBatchUpload(e.target.files));
+    document.getElementById('lightbox-file-input').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      state.polaroids[activeLightboxIndex].img = await readFileAsDataURL(file);
+      state.polaroids[activeLightboxIndex].customPhoto = true;
+      forceFilmArt = false;
+      persistState(false);
+      renderAll();
+      openLightbox(activeLightboxIndex);
+      showToast('Photo updated');
+    });
+    document.getElementById('close-lightbox-btn').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-modal').addEventListener('click', (e) => { if (e.target.id === 'lightbox-modal') closeLightbox(); });
+    document.getElementById('prev-lightbox-btn').addEventListener('click', () => openLightbox(activeLightboxIndex - 1));
+    document.getElementById('next-lightbox-btn').addEventListener('click', () => openLightbox(activeLightboxIndex + 1));
+
+    document.getElementById('open-creator-btn').addEventListener('click', openCreator);
+    document.getElementById('close-creator-btn').addEventListener('click', closeCreator);
+    ['edit-title', 'edit-greeting', 'edit-date', 'edit-body', 'edit-signoff'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        state.title = document.getElementById('edit-title').value;
+        state.greeting = document.getElementById('edit-greeting').value;
+        state.date = document.getElementById('edit-date').value;
+        state.body = document.getElementById('edit-body').value;
+        state.signoff = document.getElementById('edit-signoff').value;
+        persistState(false);
+        renderAll();
+      });
+    });
+    document.getElementById('add-quote-btn').addEventListener('click', () => {
+      const cat = document.getElementById('new-quote-category').value;
+      const txt = document.getElementById('new-quote-text').value.trim();
+      if (!txt) return;
+      state.quotes.push({ category: cat, text: txt, sub: '' });
+      document.getElementById('new-quote-text').value = '';
+      persistState(false);
+      renderFeelingsList();
+      renderCreatorQuotes();
+      showToast('Feeling added');
+    });
+    document.getElementById('reset-defaults-btn').addEventListener('click', () => {
+      state = cloneDefaultState();
+      localStorage.removeItem(STORAGE_KEY);
+      window.history.replaceState(null, '', window.location.pathname);
+      forceFilmArt = false;
+      renderAll();
+      openCreator();
+      showToast('Reset to defaults');
+    });
+    document.getElementById('download-html-btn').addEventListener('click', exportStandaloneHTML);
+    document.getElementById('save-share-btn').addEventListener('click', copyShareableLink);
+    document.getElementById('copy-link-top-btn').addEventListener('click', copyShareableLink);
+    document.getElementById('copy-share-link-btn').addEventListener('click', copyShareableLink);
+
+    document.addEventListener('keydown', (e) => {
+      const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+      if (!lbOpen) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') openLightbox(activeLightboxIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(activeLightboxIndex + 1);
+    });
+
+    spawnParticles();
+    renderAll();
+    setPage(1);
+  </script>
+</body>
+</html>
