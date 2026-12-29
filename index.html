@@ -212,7 +212,7 @@
           <div class="my-3 flex-1 flex items-center justify-center bg-[#FFFFFF] border border-[#E5D9C7] p-2 shadow-inner">
             <img
               id="cover-photo-img"
-              src="./images/Your%20paragraph%20text.jpg"
+              src="./images/Yourparagraphtext.jpg"
               alt="I pinky promise to annoy you forever"
               class="w-full h-full max-h-[500px] object-contain"
             />
@@ -573,21 +573,21 @@
 
     const DEFAULT_STATE = {
       title: 'For Vikki — From Akshaya',
-      coverImg: './images/Your%20paragraph%20text.jpg',
+      coverImg: './images/Yourparagraphtext.jpg',
       greeting: 'Hey Vikki,',
       date: 'Dec 2026',
       body: 'I wanted to make something a little more lasting than a disappearing chat message. Thank you for the laughter, the honest advice, and the way you always make ordinary days feel lighter. Before you flip through our 9 Polaroids—from Hyderabad to taking care of each other—I wanted you to read this first.',
       signoff: '— Always, Akshaya',
       polaroids: [
-        { id: 1, title: 'First Meeting', caption: 'First Meeting', tag: 'Hyderabad', note: 'Meeting for the first time in Hyderabad—nervous smiles and instant comfort.', tilt: '-1.5deg', img: './images/1st%20meet.jpg', customPhoto: false },
-        { id: 2, title: 'First Temple Visit', caption: 'First Temple Visit', tag: 'Sunset', note: 'Our first temple visit together at sunset, wishing for peace and everything ahead.', tilt: '1.2deg', img: './images/temple%204.jpg', customPhoto: false },
-        { id: 3, title: 'First Ride Together', caption: 'First Ride Together', tag: 'Golden Hour', note: 'First ride together down the road with golden hour light.', tilt: '-1.0deg', img: './images/bike%20ride.jpg', customPhoto: false },
+        { id: 1, title: 'First Meeting', caption: 'First Meeting', tag: 'Hyderabad', note: 'Meeting for the first time in Hyderabad—nervous smiles and instant comfort.', tilt: '-1.5deg', img: './images/1stmeet.jpg', customPhoto: false },
+        { id: 2, title: 'First Temple Visit', caption: 'First Temple Visit', tag: 'Sunset', note: 'Our first temple visit together at sunset, wishing for peace and everything ahead.', tilt: '1.2deg', img: './images/temple4.jpg', customPhoto: false },
+        { id: 3, title: 'First Ride Together', caption: 'First Ride Together', tag: 'Golden Hour', note: 'First ride together down the road with golden hour light.', tilt: '-1.0deg', img: './images/bikeride.jpg', customPhoto: false },
         { id: 4, title: 'Cooking for Bestie', caption: 'Cooking for Bestie', tag: 'Home Kitchen', note: 'You cooking in a cozy kitchen for your best friend while I laughed at every measurement.', tilt: '1.4deg', img: './images/cooking.jpg', customPhoto: false },
         { id: 5, title: 'Badminton Day', caption: 'Badminton Day', tag: 'Chilled Evening', note: 'Badminton day outdoors during a chilled evening—zero rules, maximum rallies.', tilt: '-0.8deg', img: './images/badminton.jpg', customPhoto: false },
         { id: 6, title: 'Receiving My Buddie', caption: 'Receiving My Buddie', tag: 'Platform 1', note: 'Receiving you from the railway station after your vacation for the first time.', tilt: '1.5deg', img: './images/receiving.jpg', customPhoto: false },
         { id: 7, title: 'Ice Cream Date', caption: 'Ice Cream Date', tag: 'Sweet', note: 'Sharing ice cream cones for a sweet moment before our stories could finish.', tilt: '-1.2deg', img: './images/icecream.jpg', customPhoto: false },
         { id: 8, title: 'Shopping Together', caption: 'Shopping Together', tag: 'Boutique Run', note: 'Shopping together holding bags and debating every single shade.', tilt: '1.0deg', img: './images/shopping.jpg', customPhoto: false },
-        { id: 9, title: 'Taking Care of Each Other', caption: 'Taking Care of Each Other', tag: 'Cozy Nights', note: 'Taking care of each other at home with a warm mug and shared blanket.', tilt: '-1.3deg', img: './images/taking-care.jpg', customPhoto: false }
+        { id: 9, title: 'Taking Care of Each Other', caption: 'Taking Care of Each Other', tag: 'Cozy Nights', note: 'Taking care of each other at home with a warm mug and shared blanket.', tilt: '-1.3deg', img: './images/takingcare.jpg', customPhoto: false }
       ],
       quotes: [
         { category: 'Appreciation', text: 'You have this rare calm that makes everyone around you breathe a little easier.', sub: '' },
@@ -613,52 +613,68 @@
       return JSON.parse(new TextDecoder().decode(bytes));
     }
 
-    function mergeState(parsed) {
+    function normalizeState(raw) {
       const base = cloneDefaultState();
-      const cleanedQuotes = Array.isArray(parsed.quotes)
-        ? parsed.quotes
-            .filter(q => q && q.category !== 'Inside Jokes' && q.category !== 'Gratitude')
-            .map(q => ({ ...q, sub: '' }))
-        : [];
-      return {
+      if (!raw || typeof raw !== 'object') return base;
+      const merged = {
         ...base,
-        ...parsed,
-        coverImg: parsed.coverImg || base.coverImg,
-        polaroids: base.polaroids.map((def, idx) => ({
-          ...def,
-          ...(parsed.polaroids && parsed.polaroids[idx] ? parsed.polaroids[idx] : {})
-        })),
-        quotes: cleanedQuotes.length ? cleanedQuotes : base.quotes
+        title: typeof raw.title === 'string' && raw.title.trim() ? raw.title : base.title,
+        coverImg: typeof raw.coverImg === 'string' && raw.coverImg.trim() ? raw.coverImg : base.coverImg,
+        greeting: typeof raw.greeting === 'string' && raw.greeting.trim() ? raw.greeting : base.greeting,
+        date: typeof raw.date === 'string' && raw.date.trim() ? raw.date : base.date,
+        body: typeof raw.body === 'string' && raw.body.trim() ? raw.body : base.body,
+        signoff: typeof raw.signoff === 'string' && raw.signoff.trim() ? raw.signoff : base.signoff,
+        polaroids: base.polaroids.map((defPol, i) => {
+          const p = Array.isArray(raw.polaroids) ? raw.polaroids[i] : null;
+          if (!p) return defPol;
+          const isDataImg = typeof p.img === 'string' && p.img.startsWith('data:image/');
+          const isRelImg = typeof p.img === 'string' && p.img.startsWith('./images/');
+          return {
+            ...defPol,
+            title: typeof p.title === 'string' && p.title.trim() ? p.title : defPol.title,
+            caption: typeof p.caption === 'string' && p.caption.trim() ? p.caption : defPol.caption,
+            tag: typeof p.tag === 'string' && p.tag.trim() ? p.tag : defPol.tag,
+            note: typeof p.note === 'string' && p.note.trim() ? p.note : defPol.note,
+            tilt: typeof p.tilt === 'string' && p.tilt.trim() ? p.tilt : defPol.tilt,
+            img: isDataImg || isRelImg ? p.img : defPol.img,
+            customPhoto: Boolean(p.customPhoto && isDataImg)
+          };
+        }),
+        quotes: Array.isArray(raw.quotes) && raw.quotes.length
+          ? raw.quotes
+              .filter(q => q && typeof q.text === 'string' && q.text.trim())
+              .filter(q => !['Gratitude', 'Inside Jokes'].includes(q.category))
+              .map(q => ({
+                category: typeof q.category === 'string' && q.category.trim() ? q.category : 'Appreciation',
+                text: q.text.trim(),
+                sub: ''
+              }))
+          : base.quotes
       };
+      if (!merged.quotes.length) merged.quotes = base.quotes;
+      return merged;
     }
 
     function loadState() {
       try {
-        const match = (window.location.hash || '').match(/data=([^&]+)/);
-        if (match && match[1]) return mergeState(decodeState(match[1]));
-      } catch (_err) {}
+        const h = window.location.hash || '';
+        if (h.startsWith('#data=')) {
+          return normalizeState(decodeState(h.slice(6)));
+        }
+      } catch (_e) {}
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return mergeState(JSON.parse(saved));
-      } catch (_err) {}
+        if (saved) return normalizeState(JSON.parse(saved));
+      } catch (_e) {}
       return cloneDefaultState();
     }
 
     let state = loadState();
 
-    function persistState(updateHash = false) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_err) {}
-      if (updateHash) {
-        try {
-          const slim = {
-            ...state,
-            coverImg: state.coverImg && state.coverImg.startsWith('data:') ? './images/Your%20paragraph%20text.jpg' : state.coverImg,
-            polaroids: state.polaroids.map(p => ({ ...p, img: p.img && p.img.startsWith('data:') ? '' : p.img }))
-          };
-          const encoded = encodeState(slim);
-          if (encoded.length < 32000) window.history.replaceState(null, '', '#data=' + encoded);
-        } catch (_err) {}
-      }
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_e) {}
     }
 
     function showToast(msg) {
@@ -670,15 +686,14 @@
       showToast._t = setTimeout(() => {
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0');
-      }, 2200);
+      }, 2400);
     }
 
     function setPage(pageNum) {
-      currentPage = Math.max(1, Math.min(4, pageNum));
-      [1, 2, 3, 4].forEach(n => {
-        const sec = document.getElementById(`page-${n}`);
-        if (!sec) return;
-        if (n === currentPage) {
+      currentPage = Math.min(4, Math.max(1, pageNum));
+      for (let i = 1; i <= 4; i++) {
+        const sec = document.getElementById(`page-${i}`);
+        if (i === currentPage) {
           sec.classList.remove('hidden');
           sec.classList.remove('page-enter');
           void sec.offsetWidth;
@@ -686,98 +701,95 @@
         } else {
           sec.classList.add('hidden');
         }
-      });
+      }
       document.getElementById('page-step-badge').textContent = `Page 0${currentPage} / 04`;
-      document.getElementById('keepsake-viewport').scrollTop = 0;
+      document.getElementById('keepsake-viewport').scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function getPolaroidSrc(item, index) {
-      if (forceFilmArt) return buildSceneArtwork(index);
-      return item.img || buildSceneArtwork(index);
+    function getPolaroidSrc(pol, idx) {
+      if (forceFilmArt) return buildSceneArtwork(idx) || pol.img;
+      return pol.img;
     }
 
     function renderAll() {
-      document.title = state.title || 'For Vikki — From Akshaya';
+      document.title = state.title;
       document.getElementById('header-title').textContent = state.title;
-      document.getElementById('cover-photo-img').src = state.coverImg || './images/Your%20paragraph%20text.jpg';
-      document.getElementById('letter-greeting').textContent = state.greeting;
+
+      const coverImg = document.getElementById('cover-photo-img');
+      coverImg.src = state.coverImg;
+      coverImg.onerror = () => {
+        coverImg.onerror = null;
+        coverImg.src = './images/Yourparagraphtext.jpg';
+      };
+
       document.getElementById('letter-date').textContent = state.date;
+      document.getElementById('letter-greeting').textContent = state.greeting;
       document.getElementById('letter-body').textContent = state.body;
       document.getElementById('letter-signoff').textContent = state.signoff;
 
       const grid = document.getElementById('polaroid-grid');
       grid.innerHTML = '';
-      state.polaroids.forEach((item, idx) => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'polaroid text-left flex flex-col cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#B85A3F]';
-        card.style.transform = `rotate(${item.tilt || '0deg'})`;
-        card.dataset.index = String(idx);
-
-        const img = document.createElement('img');
-        img.src = getPolaroidSrc(item, idx);
-        img.alt = `${item.title} — ${item.tag}`;
-        img.className = 'w-full h-full object-cover object-top';
-        img.addEventListener('error', () => { img.src = buildSceneArtwork(idx); }, { once: true });
-
-        const frame = document.createElement('div');
-        frame.className = 'polaroid-photo-frame';
-        frame.appendChild(img);
-
-        const labelWrap = document.createElement('div');
-        labelWrap.className = 'pt-1.5 px-0.5 flex items-center justify-between gap-1';
-
-        const tagSpan = document.createElement('span');
-        tagSpan.className = 'text-[9.5px] font-medium uppercase tracking-wider text-[#6B5C50] truncate';
-        tagSpan.textContent = `${String(idx + 1).padStart(2, '0')} · ${item.tag}`;
-
-        labelWrap.appendChild(tagSpan);
-        card.appendChild(frame);
-        card.appendChild(labelWrap);
-        grid.appendChild(card);
+      state.polaroids.forEach((pol, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'polaroid text-left flex flex-col cursor-pointer focus:outline-none';
+        btn.style.transform = `rotate(${pol.tilt || '0deg'})`;
+        btn.innerHTML = `
+          <div class="polaroid-photo-frame">
+            <img src="${getPolaroidSrc(pol, idx)}" alt="${pol.title}" class="w-full h-full object-cover object-top" loading="lazy" />
+          </div>
+          <div class="pt-1.5 px-0.5 flex items-center justify-between gap-1">
+            <span class="font-handwritten text-[15px] text-[#241D18] leading-none truncate">${pol.caption}</span>
+            <span class="text-[8.5px] uppercase tracking-wider text-[#B85A3F] font-semibold shrink-0">0${idx + 1}</span>
+          </div>
+        `;
+        const imgEl = btn.querySelector('img');
+        imgEl.addEventListener('error', () => {
+          const art = buildSceneArtwork(idx);
+          if (art && imgEl.src !== art) imgEl.src = art;
+        }, { once: true });
+        btn.addEventListener('click', () => openLightbox(idx));
+        grid.appendChild(btn);
       });
 
-      renderFeelingsList();
-    }
-
-    function renderFeelingsList() {
-      const listEl = document.getElementById('feelings-list');
-      listEl.innerHTML = '';
-      document.getElementById('feelings-count').textContent = `${state.quotes.length} note${state.quotes.length === 1 ? '' : 's'}`;
-
+      const qList = document.getElementById('feelings-list');
+      qList.innerHTML = '';
+      document.getElementById('feelings-count').textContent = `${state.quotes.length} ${state.quotes.length === 1 ? 'note' : 'notes'}`;
       state.quotes.forEach((q) => {
         const card = document.createElement('div');
-        card.className = 'pull-quote-card bg-[#FFFDF9] border border-[#D9C9B2] border-l-[3px] border-l-[#B85A3F] p-5 shadow-sm';
+        card.className = 'pull-quote-card bg-[#FFFDF9] border-l-4 border-[#B85A3F] border-y border-r border-[#E5D8C6] p-4 shadow-sm';
         card.innerHTML = `
-          <div class="mb-2">
-            <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#B85A3F]">${q.category}</span>
-          </div>
-          <p class="font-serif-editorial italic text-[17px] leading-relaxed text-[#241D18] relative z-10">${q.text}</p>
+          <span class="inline-block text-[9.5px] uppercase tracking-[0.2em] font-semibold text-[#B85A3F] mb-1.5">${q.category}</span>
+          <p class="font-serif-editorial italic text-[15.5px] leading-relaxed text-[#241D18]">“${q.text}”</p>
         `;
-        listEl.appendChild(card);
+        qList.appendChild(card);
       });
+
+      const artBtn = document.getElementById('toggle-art-mode-btn');
+      artBtn.className = forceFilmArt
+        ? 'px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold bg-[#241D18] text-[#FBF7F0] border border-[#241D18] transition'
+        : 'px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold bg-[#FFFDF9] text-[#5C4E44] border border-[#D9C9B2] hover:bg-[#EFE6D8] transition';
     }
 
     function openLightbox(index) {
-      activeLightboxIndex = ((index % state.polaroids.length) + state.polaroids.length) % state.polaroids.length;
-      const item = state.polaroids[activeLightboxIndex];
-      const img = document.getElementById('lightbox-img');
-      img.src = getPolaroidSrc(item, activeLightboxIndex);
-      img.alt = `${item.title} — ${item.tag}`;
-      img.onerror = () => {
-        img.src = buildSceneArtwork(activeLightboxIndex);
-        document.getElementById('lightbox-status').textContent = 'Film Art Fallback · Ready';
-      };
-      document.getElementById('lightbox-num').textContent = `${String(activeLightboxIndex + 1).padStart(2, '0')} / 09`;
-      document.getElementById('lightbox-tag').textContent = item.tag;
-      document.getElementById('lightbox-title').textContent = item.title;
-      document.getElementById('lightbox-caption').textContent = item.caption;
-      document.getElementById('lightbox-note').textContent = item.note;
-      document.getElementById('lightbox-status').textContent = forceFilmArt
-        ? 'Film Art Mode'
-        : (item.customPhoto ? 'Custom Upload' : `Linked: ${item.img.split('/').pop()}`);
-
+      activeLightboxIndex = (index + state.polaroids.length) % state.polaroids.length;
+      const pol = state.polaroids[activeLightboxIndex];
       const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+
+      document.getElementById('lightbox-num').textContent = `0${activeLightboxIndex + 1} / 09`;
+      document.getElementById('lightbox-tag').textContent = pol.tag;
+      document.getElementById('lightbox-title').textContent = pol.title;
+      document.getElementById('lightbox-caption').textContent = pol.caption;
+      document.getElementById('lightbox-note').textContent = pol.note;
+      document.getElementById('lightbox-status').textContent = pol.customPhoto ? 'Custom Upload · Local' : 'Gallery Photo · Ready';
+
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = buildSceneArtwork(activeLightboxIndex) || pol.img;
+      };
+      img.src = getPolaroidSrc(pol, activeLightboxIndex);
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -797,165 +809,154 @@
       });
     }
 
-    async function handleBatchUpload(files) {
-      const list = Array.from(files || []).slice(0, 9);
-      if (!list.length) return;
-      for (let i = 0; i < list.length; i++) {
-        state.polaroids[i].img = await readFileAsDataURL(list[i]);
-        state.polaroids[i].customPhoto = true;
+    function buildShareURL() {
+      const shareCopy = {
+        ...state,
+        coverImg: state.coverImg && state.coverImg.startsWith('data:') ? DEFAULT_STATE.coverImg : state.coverImg,
+        polaroids: state.polaroids.map((p, i) => ({
+          ...p,
+          img: p.customPhoto ? DEFAULT_STATE.polaroids[i].img : p.img,
+          customPhoto: false
+        }))
+      };
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}#data=${encodeState(shareCopy)}`;
+    }
+
+    async function copyShareLink() {
+      const url = buildShareURL();
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Shareable link copied!');
+      } catch (_e) {
+        prompt('Copy this link:', url);
       }
-      forceFilmArt = false;
-      persistState(false);
-      renderAll();
-      renderCreatorPolaroids();
-      showToast(`Updated ${list.length} Polaroid photo(s)`);
     }
 
-    function renderCreatorPolaroids() {
-      const container = document.getElementById('edit-polaroids-list');
-      container.innerHTML = '';
-      state.polaroids.forEach((p, idx) => {
-        const row = document.createElement('div');
-        row.className = 'bg-[#FBF7F0] border border-[#E2D4C0] p-3 space-y-2';
-        row.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-semibold text-[#241D18]">#${String(idx + 1).padStart(2, '0')} · ${p.title}</span>
-            <label class="px-2 py-0.5 bg-[#B85A3F]/12 text-[#94442D] text-[10px] uppercase tracking-wider font-semibold cursor-pointer">
-              Photo
-              <input type="file" accept="image/*" class="hidden row-photo-input" data-idx="${idx}" />
-            </label>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input type="text" value="${p.tag}" placeholder="Side heading" data-idx="${idx}" data-field="tag" class="px-2.5 py-1.5 border border-[#D9C9B2] bg-[#FFFDF9] text-xs row-field" />
-            <input type="text" value="${p.caption}" placeholder="Caption" data-idx="${idx}" data-field="caption" class="px-2.5 py-1.5 border border-[#D9C9B2] bg-[#FFFDF9] text-xs row-field" />
-          </div>
-          <textarea rows="2" data-idx="${idx}" data-field="note" class="w-full px-2.5 py-1.5 border border-[#D9C9B2] bg-[#FFFDF9] text-xs row-field">${p.note}</textarea>
-        `;
-        container.appendChild(row);
-      });
-
-      container.querySelectorAll('.row-field').forEach(el => {
-        el.addEventListener('input', () => {
-          state.polaroids[Number(el.dataset.idx)][el.dataset.field] = el.value;
-          persistState(false);
-          renderAll();
-        });
-      });
-
-      container.querySelectorAll('.row-photo-input').forEach(input => {
-        input.addEventListener('change', async () => {
-          const file = input.files && input.files[0];
-          if (!file) return;
-          const i = Number(input.dataset.idx);
-          state.polaroids[i].img = await readFileAsDataURL(file);
-          state.polaroids[i].customPhoto = true;
-          forceFilmArt = false;
-          persistState(false);
-          renderAll();
-          showToast(`Polaroid #${i + 1} updated`);
-        });
-      });
-    }
-
-    function renderCreatorQuotes() {
-      const container = document.getElementById('edit-quotes-list');
-      container.innerHTML = '';
-      state.quotes.forEach((q, idx) => {
-        const row = document.createElement('div');
-        row.className = 'flex items-start justify-between gap-2 bg-[#FBF7F0] border border-[#E2D4C0] p-2.5 text-xs';
-        row.innerHTML = `
-          <div class="min-w-0">
-            <span class="font-semibold text-[#94442D] uppercase text-[10px] tracking-wider">${q.category}:</span>
-            <span class="text-[#241D18]"> ${q.text}</span>
-          </div>
-          <button type="button" data-qidx="${idx}" class="delete-quote-btn text-[#6B5C50] hover:text-[#94442D] font-bold shrink-0">✕</button>
-        `;
-        container.appendChild(row);
-      });
-
-      container.querySelectorAll('.delete-quote-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.quotes.splice(Number(btn.dataset.qidx), 1);
-          persistState(false);
-          renderFeelingsList();
-          renderCreatorQuotes();
-        });
-      });
-    }
-
-    function openCreator() {
+    function renderCreatorDrawer() {
       document.getElementById('edit-title').value = state.title;
       document.getElementById('edit-greeting').value = state.greeting;
       document.getElementById('edit-date').value = state.date;
       document.getElementById('edit-body').value = state.body;
       document.getElementById('edit-signoff').value = state.signoff;
-      renderCreatorPolaroids();
-      renderCreatorQuotes();
+
+      const polList = document.getElementById('edit-polaroids-list');
+      polList.innerHTML = '';
+      state.polaroids.forEach((p, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'p-3 border border-[#E5D8C6] bg-[#FBF7F0] space-y-2';
+        wrap.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-[#B85A3F]">0${idx + 1} · ${p.tag}</span>
+            <label class="text-[10px] uppercase tracking-wider font-semibold text-[#241D18] underline cursor-pointer">
+              Replace Photo
+              <input type="file" accept="image/*" class="hidden pol-file-input" data-idx="${idx}" />
+            </label>
+          </div>
+          <input type="text" data-idx="${idx}" data-field="caption" value="${p.caption.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 border border-[#D9C9B2] bg-[#FFFDF9] text-xs pol-input" placeholder="Caption" />
+          <textarea rows="2" data-idx="${idx}" data-field="note" class="w-full px-2.5 py-1.5 border border-[#D9C9B2] bg-[#FFFDF9] text-xs pol-input" placeholder="Memory note">${p.note}</textarea>
+        `;
+        polList.appendChild(wrap);
+      });
+
+      polList.querySelectorAll('.pol-input').forEach(el => {
+        el.addEventListener('input', () => {
+          const i = Number(el.dataset.idx);
+          state.polaroids[i][el.dataset.field] = el.value;
+          saveLocal();
+          renderAll();
+        });
+      });
+
+      polList.querySelectorAll('.pol-file-input').forEach(inp => {
+        inp.addEventListener('change', async () => {
+          const file = inp.files && inp.files[0];
+          if (!file) return;
+          const i = Number(inp.dataset.idx);
+          state.polaroids[i].img = await readFileAsDataURL(file);
+          state.polaroids[i].customPhoto = true;
+          forceFilmArt = false;
+          saveLocal();
+          renderAll();
+          showToast(`Updated Polaroid 0${i + 1}`);
+        });
+      });
+
+      const qList = document.getElementById('edit-quotes-list');
+      qList.innerHTML = '';
+      state.quotes.forEach((q, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-start justify-between gap-2 p-2.5 bg-[#FBF7F0] border border-[#E5D8C6] text-xs';
+        row.innerHTML = `
+          <div>
+            <span class="font-semibold text-[#B85A3F] uppercase text-[10px]">${q.category}</span>
+            <p class="text-[#241D18] mt-0.5">${q.text}</p>
+          </div>
+          <button type="button" data-qidx="${idx}" class="text-[#94442D] font-bold px-1.5 remove-quote-btn">✕</button>
+        `;
+        qList.appendChild(row);
+      });
+      qList.querySelectorAll('.remove-quote-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.quotes.splice(Number(btn.dataset.qidx), 1);
+          if (!state.quotes.length) state.quotes = cloneDefaultState().quotes;
+          saveLocal();
+          renderCreatorDrawer();
+          renderAll();
+        });
+      });
+    }
+
+    function openCreatorDrawer() {
+      renderCreatorDrawer();
       const drawer = document.getElementById('creator-drawer');
       drawer.classList.remove('hidden');
       drawer.classList.add('flex');
     }
 
-    function closeCreator() {
+    function closeCreatorDrawer() {
       const drawer = document.getElementById('creator-drawer');
       drawer.classList.add('hidden');
       drawer.classList.remove('flex');
     }
 
     function exportStandaloneHTML() {
-      const serialized = JSON.stringify(state).replace(/</g, '\\u003c');
-      const html = document.documentElement.outerHTML.replace(
-        'let state = loadState();',
-        `const EMBEDDED_STATE = ${serialized}; let state = mergeState(EMBEDDED_STATE);`
-      );
-      const blob = new Blob(['<!DOCTYPE html>\n' + html], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
+      const clone = document.documentElement.cloneNode(true);
+      const scriptText = `const DEFAULT_STATE = ${JSON.stringify(state, null, 2)};`;
+      const scripts = clone.querySelectorAll('script');
+      const lastScript = scripts[scripts.length - 1];
+      if (lastScript) {
+        lastScript.textContent = lastScript.textContent.replace(
+          /const DEFAULT_STATE = \{[\s\S]*?\n    \};/,
+          scriptText
+        );
+      }
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
-      a.href = url;
+      a.href = URL.createObjectURL(blob);
       a.download = 'for-vikki-keepsake.html';
       a.click();
-      URL.revokeObjectURL(url);
-      showToast('Exported for-vikki-keepsake.html');
-    }
-
-    async function copyShareableLink() {
-      persistState(true);
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast('Shareable link copied!');
-      } catch (_err) {
-        showToast('URL hash updated in address bar');
-      }
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      showToast('Exported HTML!');
     }
 
     function spawnParticles() {
       const layer = document.getElementById('particles-layer');
-      const colors = ['rgba(184,90,63,0.28)', 'rgba(182,143,60,0.34)', 'rgba(255,253,249,0.45)'];
-      for (let i = 0; i < 8; i++) {
+      const colors = ['rgba(184,90,63,0.35)', 'rgba(182,143,60,0.4)', 'rgba(36,29,24,0.12)'];
+      for (let i = 0; i < 12; i++) {
         const dot = document.createElement('span');
         dot.className = 'particle';
-        const size = 3 + (i % 3) * 2;
+        const size = 4 + (i % 4) * 2;
         dot.style.width = `${size}px`;
         dot.style.height = `${size}px`;
-        dot.style.left = `${(i * 12 + 6) % 94}%`;
+        dot.style.left = `${(i * 8.5) % 96}%`;
         dot.style.background = colors[i % colors.length];
-        dot.style.setProperty('--dur', `${9 + (i % 4) * 2}s`);
-        dot.style.setProperty('--delay', `${-i * 1.6}s`);
+        dot.style.setProperty('--dur', `${9 + (i % 5) * 2.5}s`);
+        dot.style.setProperty('--delay', `${-(i * 1.4)}s`);
         layer.appendChild(dot);
       }
     }
 
-    // Cover image upload
-    document.getElementById('cover-file-input').addEventListener('change', async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      state.coverImg = await readFileAsDataURL(file);
-      persistState(false);
-      renderAll();
-      showToast('Cover photo updated');
-    });
-
-    // 4-Page navigation
     document.getElementById('go-page-2-btn').addEventListener('click', () => setPage(2));
     document.getElementById('back-page-1-btn').addEventListener('click', () => setPage(1));
     document.getElementById('go-page-3-btn').addEventListener('click', () => setPage(3));
@@ -964,82 +965,106 @@
     document.getElementById('back-page-3-btn').addEventListener('click', () => setPage(3));
     document.getElementById('back-cover-end-btn').addEventListener('click', () => setPage(1));
 
-    document.getElementById('polaroid-grid').addEventListener('click', (e) => {
-      const card = e.target.closest('[data-index]');
-      if (card) openLightbox(Number(card.dataset.index));
-    });
-    document.getElementById('toggle-art-mode-btn').addEventListener('click', (e) => {
-      forceFilmArt = !forceFilmArt;
-      e.currentTarget.textContent = forceFilmArt ? 'Photos' : 'Film Art';
+    document.getElementById('copy-link-top-btn').addEventListener('click', copyShareLink);
+    document.getElementById('copy-share-link-btn').addEventListener('click', copyShareLink);
+
+    document.getElementById('open-creator-btn').addEventListener('click', openCreatorDrawer);
+    document.getElementById('close-creator-btn').addEventListener('click', closeCreatorDrawer);
+
+    document.getElementById('cover-file-input').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      state.coverImg = await readFileAsDataURL(file);
+      saveLocal();
       renderAll();
+      showToast('Cover photo updated!');
     });
+
+    async function handleBatchUpload(files) {
+      const list = Array.from(files || []).slice(0, 9);
+      for (let i = 0; i < list.length; i++) {
+        state.polaroids[i].img = await readFileAsDataURL(list[i]);
+        state.polaroids[i].customPhoto = true;
+      }
+      forceFilmArt = false;
+      saveLocal();
+      renderAll();
+      if (document.getElementById('creator-drawer').classList.contains('flex')) renderCreatorDrawer();
+      showToast(`Uploaded ${list.length} photo(s)!`);
+    }
+
     document.getElementById('batch-upload-input').addEventListener('change', (e) => handleBatchUpload(e.target.files));
     document.getElementById('drawer-batch-input').addEventListener('change', (e) => handleBatchUpload(e.target.files));
+
+    document.getElementById('toggle-art-mode-btn').addEventListener('click', () => {
+      forceFilmArt = !forceFilmArt;
+      renderAll();
+      showToast(forceFilmArt ? 'Film Art view ON' : 'Photos view ON');
+    });
+
+    document.getElementById('close-lightbox-btn').addEventListener('click', closeLightbox);
+    document.getElementById('prev-lightbox-btn').addEventListener('click', () => openLightbox(activeLightboxIndex - 1));
+    document.getElementById('next-lightbox-btn').addEventListener('click', () => openLightbox(activeLightboxIndex + 1));
     document.getElementById('lightbox-file-input').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       state.polaroids[activeLightboxIndex].img = await readFileAsDataURL(file);
       state.polaroids[activeLightboxIndex].customPhoto = true;
       forceFilmArt = false;
-      persistState(false);
+      saveLocal();
       renderAll();
       openLightbox(activeLightboxIndex);
-      showToast('Photo updated');
+      showToast('Photo swapped!');
     });
-    document.getElementById('close-lightbox-btn').addEventListener('click', closeLightbox);
-    document.getElementById('lightbox-modal').addEventListener('click', (e) => { if (e.target.id === 'lightbox-modal') closeLightbox(); });
-    document.getElementById('prev-lightbox-btn').addEventListener('click', () => openLightbox(activeLightboxIndex - 1));
-    document.getElementById('next-lightbox-btn').addEventListener('click', () => openLightbox(activeLightboxIndex + 1));
 
-    document.getElementById('open-creator-btn').addEventListener('click', openCreator);
-    document.getElementById('close-creator-btn').addEventListener('click', closeCreator);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeCreatorDrawer();
+      }
+    });
+
     ['edit-title', 'edit-greeting', 'edit-date', 'edit-body', 'edit-signoff'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
-        state.title = document.getElementById('edit-title').value;
-        state.greeting = document.getElementById('edit-greeting').value;
-        state.date = document.getElementById('edit-date').value;
-        state.body = document.getElementById('edit-body').value;
-        state.signoff = document.getElementById('edit-signoff').value;
-        persistState(false);
+        state.title = document.getElementById('edit-title').value || DEFAULT_STATE.title;
+        state.greeting = document.getElementById('edit-greeting').value || DEFAULT_STATE.greeting;
+        state.date = document.getElementById('edit-date').value || DEFAULT_STATE.date;
+        state.body = document.getElementById('edit-body').value || DEFAULT_STATE.body;
+        state.signoff = document.getElementById('edit-signoff').value || DEFAULT_STATE.signoff;
+        saveLocal();
         renderAll();
       });
     });
+
     document.getElementById('add-quote-btn').addEventListener('click', () => {
       const cat = document.getElementById('new-quote-category').value;
       const txt = document.getElementById('new-quote-text').value.trim();
       if (!txt) return;
       state.quotes.push({ category: cat, text: txt, sub: '' });
       document.getElementById('new-quote-text').value = '';
-      persistState(false);
-      renderFeelingsList();
-      renderCreatorQuotes();
-      showToast('Feeling added');
+      saveLocal();
+      renderCreatorDrawer();
+      renderAll();
+      showToast('Added note!');
     });
+
     document.getElementById('reset-defaults-btn').addEventListener('click', () => {
       state = cloneDefaultState();
-      localStorage.removeItem(STORAGE_KEY);
-      window.history.replaceState(null, '', window.location.pathname);
-      forceFilmArt = false;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_e) {}
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      renderCreatorDrawer();
       renderAll();
-      openCreator();
       showToast('Reset to defaults');
     });
-    document.getElementById('download-html-btn').addEventListener('click', exportStandaloneHTML);
-    document.getElementById('save-share-btn').addEventListener('click', copyShareableLink);
-    document.getElementById('copy-link-top-btn').addEventListener('click', copyShareableLink);
-    document.getElementById('copy-share-link-btn').addEventListener('click', copyShareableLink);
 
-    document.addEventListener('keydown', (e) => {
-      const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
-      if (!lbOpen) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') openLightbox(activeLightboxIndex - 1);
-      if (e.key === 'ArrowRight') openLightbox(activeLightboxIndex + 1);
+    document.getElementById('download-html-btn').addEventListener('click', exportStandaloneHTML);
+    document.getElementById('save-share-btn').addEventListener('click', async () => {
+      saveLocal();
+      await copyShareLink();
     });
 
     spawnParticles();
     renderAll();
-    setPage(1);
   </script>
 </body>
 </html>
